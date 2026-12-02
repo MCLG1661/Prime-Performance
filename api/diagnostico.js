@@ -6,7 +6,7 @@ export default async function handler(req, res) {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Método não permitido.' });
   }
-  // Keep the public endpoint disabled until durable abuse protection is configured.
+  // Enable only after configuration and delivery tests.
   if (process.env.DIAGNOSTIC_ENABLED !== 'true') return res.status(503).json({ error: 'Canal temporariamente indisponível.' });
   const b = req.body;
   if (!b || typeof b !== 'object' || Array.isArray(b)) return res.status(400).json({ error: 'Dados inválidos.' });
@@ -19,7 +19,14 @@ export default async function handler(req, res) {
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(data.email) || !['Gestão','Estratégia','Marketing','Experiências','Mais de uma área'].includes(data.area)) return res.status(400).json({ error: 'E-mail ou área inválida.' });
   const { SMTP_HOST, SMTP_USER, SMTP_PASSWORD } = process.env;
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASSWORD) return res.status(503).json({ error: 'Canal temporariamente indisponível.' });
+  const secret = process.env.TURNSTILE_SECRET_KEY;
+  const hostname = process.env.TURNSTILE_HOSTNAME;
+  if (!secret || !hostname) return res.status(503).json({ error: 'Canal temporariamente indisponível.' });
+  if (typeof b.token !== 'string' || !b.token || b.token.length > 2048) return res.status(400).json({ error: 'Confirme a verificação de segurança.' });
   try {
+    const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret, response: b.token }), signal: AbortSignal.timeout(8000) });
+    const result = await verification.json();
+    if (!verification.ok || !result.success || result.hostname !== hostname || result.action !== 'diagnostico') return res.status(400).json({ error: 'Verificação de segurança inválida. Tente novamente.' });
     const transport = nodemailer.createTransport({ host: SMTP_HOST, port: 465, secure: true, auth: { user: SMTP_USER, pass: SMTP_PASSWORD }, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 15000 });
     await transport.sendMail({ from: { name: 'Prime Performance', address: SMTP_USER }, to: 'comercial@primeperformancedigital.com.br', replyTo: data.email, subject: 'Solicitação de diagnóstico — Prime Performance', text: Object.entries(data).map(([key,value]) => key + ': ' + value).join('\n') });
     return res.status(200).json({ ok: true });
