@@ -176,6 +176,12 @@ This repository contains the corporate website, a responsive React and TypeScrip
 
 The website has been deployed to its Pages address. Custom-domain activation and final production email validation remain to be confirmed.
 
+## Autor / Author
+
+**Marcus Corrêa Lopes Guedes** — idealização e desenvolvimento do website Prime Performance.
+
+[GitHub — MCLG1661](https://github.com/MCLG1661)
+
 ## Direitos e propriedade intelectual
 
 Repositório privado. Nenhuma licença de código aberto é concedida. A identidade visual e os conteúdos da Prime Performance não são disponibilizados para reutilização por este README. Dependências de terceiros permanecem sujeitas às respectivas licenças.
