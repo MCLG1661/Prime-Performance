@@ -17,7 +17,7 @@ Inteligência estratégica para empresas que querem ir além.
 ![Status](https://img.shields.io/badge/status-deployed-success)
 ![Repository](https://img.shields.io/badge/repository-private-lightgrey)
 
-[Website publicado](https://prime-performance-4tb.pages.dev)
+[Website oficial — Prime Performance](https://primeperformancedigital.com.br)
 
 </div>
 
@@ -169,7 +169,7 @@ Publicação em main somente após aprovação, configuração de produção e r
 | Site institucional e identidade visual | Implementados |
 | Portfólio e formulário | Implementados |
 | Deploy Cloudflare Pages | Realizado |
-| Domínio primeperformancedigital.com.br | Ativação DNS e vinculação pendentes de confirmação |
+| Domínio primeperformancedigital.com.br | Ativo no Cloudflare Pages |
 | HTTPS no domínio oficial e entrega de e-mail | Validação final pendente |
 | SEO, testes automatizados e política de privacidade completa | Evolução planejada |
 
@@ -184,7 +184,7 @@ Prime Performance is a B2B consulting initiative built around management, strate
 
 This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements. Its featured project, CareerCompass AI, is a career intelligence platform with profile assessment, opportunity matching, ATS analysis and career planning.
 
-The website has been deployed to its Pages address. Custom-domain activation and final production email validation remain to be confirmed.
+The official website is available at [primeperformancedigital.com.br](https://primeperformancedigital.com.br). Custom-domain activation has been confirmed; final HTTPS and production email validation remain pending.
 
 ## Autor / Author
 
