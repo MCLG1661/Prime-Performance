@@ -182,6 +182,8 @@ The website has been deployed to its Pages address. Custom-domain activation and
 
 [GitHub — MCLG1661](https://github.com/MCLG1661)
 
+[LinkedIn — Marcus Guedes](https://www.linkedin.com/in/marcusguedes/)
+
 ## Direitos e propriedade intelectual
 
 Repositório privado. Nenhuma licença de código aberto é concedida. A identidade visual e os conteúdos da Prime Performance não são disponibilizados para reutilização por este README. Dependências de terceiros permanecem sujeitas às respectivas licenças.
