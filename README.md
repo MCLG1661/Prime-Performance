@@ -43,7 +43,17 @@ Consultoria orientada a empresas de serviços B2B, integrando visão de negócio
 
 ## Portfólio e funcionalidades
 
-O site apresenta experiências profissionais em gestão de projetos, marketing e CRM, além das iniciativas Marketing Intelligence AI e CommunityLab. Essas referências demonstram competências do responsável pela consultoria, sem atribuir contratos ou resultados de clientes à Prime Performance.
+O site apresenta experiências profissionais em gestão de projetos, marketing e CRM, além das iniciativas CareerCompass AI, Marketing Intelligence AI e CommunityLab. Essas referências demonstram competências do responsável pela consultoria, sem atribuir contratos ou resultados de clientes à Prime Performance.
+
+### Projeto em destaque — CareerCompass AI
+
+Plataforma de inteligência de carreira com análise de perfil, aderência a oportunidades, inteligência ATS, planejamento de carreira e preparação para entrevistas. Utiliza Python, Streamlit e Supabase, com arquitetura comercial e integração de billing via Mercado Pago.
+
+- [Acessar plataforma](https://careercompass-intelligence.streamlit.app)
+- [Repositório CareerCompass AI](https://github.com/MCLG1661/CareerCompass-AI)
+- [CareerCompass Job Fit Advisor — Agensi](https://www.agensi.io/skills/careercompass-job-fit-advisor): agente derivado para priorização de candidaturas.
+
+### Funcionalidades do website
 
 - Interface institucional responsiva com identidade visual própria.
 - Navegação por seções, chamadas para ação e contatos comerciais.
@@ -172,7 +182,7 @@ Publicação em main somente após aprovação, configuração de produção e r
 
 Prime Performance is a B2B consulting initiative built around management, strategy, marketing and customer experiences. Data analytics and artificial intelligence support business decisions across these four pillars.
 
-This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements.
+This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements. Its featured project, CareerCompass AI, is a career intelligence platform with profile assessment, opportunity matching, ATS analysis and career planning.
 
 The website has been deployed to its Pages address. Custom-domain activation and final production email validation remain to be confirmed.
 
