@@ -1,30 +1,181 @@
+<div align="center">
+
+<img src="public/images/logo-prime-performance.webp" alt="Prime Performance" width="220"/>
+
 # Prime Performance
 
-![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)
-![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)
-![Status](https://img.shields.io/badge/status-in%20development-blue)
+**Gestão · Estratégia · Marketing · Experiências**
 
-Corporate website for Prime Performance — Management, Strategy, Marketing and Experiences.
+Inteligência estratégica para empresas que querem ir além.
 
-## Scope
-Responsive institutional landing page focused on B2B consulting. Data and AI support the four original brand pillars.
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare)](https://pages.cloudflare.com/)
+[![Website build](https://github.com/MCLG1661/Prime-Performance/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/MCLG1661/Prime-Performance/actions/workflows/build.yml)
+![Status](https://img.shields.io/badge/status-deployed-success)
+![Repository](https://img.shields.io/badge/repository-private-lightgrey)
 
-## Local development
+[Website publicado](https://prime-performance-4tb.pages.dev)
 
-```bash
-npm install
-npm run dev
-npm run build
+</div>
+
+## Sobre a Prime Performance
+
+Consultoria orientada a empresas de serviços B2B, integrando visão de negócios, gestão de processos, inteligência comercial, dados e tecnologia. Dados e inteligência artificial são instrumentos transversais de apoio à decisão e à execução, não substitutos dos quatro pilares da marca.
+
+## Soluções
+
+| Pilar | Escopo |
+|---|---|
+| Gestão | Processos, organização operacional, indicadores e desempenho |
+| Estratégia | Planejamento, análise de dados, priorização e aplicação responsável de IA |
+| Marketing | CRM, jornada de compra, geração de oportunidades e performance |
+| Experiências | Relacionamento, experiência do cliente, eventos e pontos de contato |
+
+## Metodologia
+
+1. **Diagnóstico:** compreender o contexto e identificar oportunidades.
+2. **Planejamento:** definir prioridades e um plano de ação.
+3. **Execução:** implementar as iniciativas acordadas.
+4. **Acompanhamento:** monitorar indicadores e ajustar a estratégia.
+
+## Portfólio e funcionalidades
+
+O site apresenta experiências profissionais em gestão de projetos, marketing e CRM, além das iniciativas Marketing Intelligence AI e CommunityLab. Essas referências demonstram competências do responsável pela consultoria, sem atribuir contratos ou resultados de clientes à Prime Performance.
+
+- Interface institucional responsiva com identidade visual própria.
+- Navegação por seções, chamadas para ação e contatos comerciais.
+- Formulário de diagnóstico com validação de campos e estados de envio.
+- Proteção antispam com Cloudflare Turnstile.
+- Integração de e-mail transacional com Zoho Mail via SMTP sobre TLS.
+
+## Arquitetura
+
+```mermaid
+flowchart LR
+    A[Visitante] --> B[React / Vite]
+    B --> C[Cloudflare Turnstile]
+    B --> D[Pages Function: POST /api/diagnostico]
+    D --> E[Turnstile Siteverify]
+    D --> F[Zoho SMTP TLS]
+    F --> G[Caixa comercial]
 ```
 
-## Brand assets
-Use the original supplied WebP at `public/images/logo-prime-performance.webp`. Preserve its lettering, colors and proportions. Asset upload and favicon are pending.
+| Camada | Tecnologia |
+|---|---|
+| Frontend | React 19, TypeScript 5, Vite 6 |
+| Estilo e ícones | CSS, Tailwind CSS 4, Lucide React |
+| Hospedagem | Cloudflare Pages |
+| Backend | Cloudflare Pages Functions e TCP sockets |
+| Segurança do formulário | Turnstile, validação no servidor e TLS |
+| E-mail | Zoho Mail, SMTP porta 465 |
+| Controle de versão e CI | Git, GitHub Actions, npm lockfile |
 
-## Workflow
-Development takes place on `develop`. Validate build, visual identity and contact integration before merging into `main`.
+## Estrutura do projeto
 
-## Status
-Initial source code committed; build and browser tests not yet performed. Contact channel, portfolio, privacy notice and deployment pending.
+```text
+.github/workflows/build.yml
+docs/development.md
+functions/api/diagnostico.js
+public/
+  favicon.ico
+  images/logo-prime-performance.webp
+src/
+  App.tsx
+  index.css
+  main.tsx
+index.html
+package.json
+package-lock.json
+tsconfig.json
+vite.config.ts
+```
 
-Private repository. No open-source license granted.
+## Desenvolvimento local
+
+Recomendação: Node.js 22, npm e Git.
+
+```bash
+git clone https://github.com/MCLG1661/Prime-Performance.git
+cd Prime-Performance
+git switch develop
+npm ci
+npm run dev
+```
+
+O repositório é privado e exige acesso autorizado.
+
+```bash
+npm run build
+npm run preview
+npm audit
+```
+
+O servidor Vite isolado não executa a Pages Function. O envio de diagnóstico requer ambiente Cloudflare compatível e configuração própria.
+
+## Configuração de ambiente
+
+| Variável | Ambiente | Finalidade |
+|---|---|---|
+| VITE_TURNSTILE_SITE_KEY | Build / pública | Identificador público do widget |
+| TURNSTILE_SECRET_KEY | Runtime / secret | Validação do token no servidor |
+| TURNSTILE_HOSTNAME | Runtime | Hostname exato autorizado |
+| SMTP_HOST | Runtime | Servidor SMTP autorizado pelo backend |
+| SMTP_USER | Runtime | Conta de envio autorizada |
+| SMTP_PASSWORD | Runtime / secret | Credencial de aplicativo Zoho |
+| DIAGNOSTIC_ENABLED | Runtime | Habilitação explícita do endpoint |
+
+Nunca incluir credenciais reais no Git, em variáveis VITE_ ou no bundle frontend. Configurar Preview e Production separadamente. O endpoint permanece indisponível se a habilitação ou as configurações obrigatórias estiverem ausentes.
+
+## Segurança e privacidade
+
+O endpoint aceita POST, limita o tamanho dos dados, valida campos e área de interesse, verifica token, hostname e action do Turnstile no servidor e utiliza SMTP com TLS. O código não implementa banco de dados para os diagnósticos; os dados são encaminhados por e-mail. A aceitação pelo SMTP não equivale à confirmação de entrega na caixa postal.
+
+O formulário informa a finalidade do tratamento e orienta a não inserir dados sensíveis. Uma política de privacidade completa, revisão de retenção e controles adicionais de abuso permanecem como melhorias.
+
+## Deploy e manutenção
+
+- `develop`: desenvolvimento e homologação.
+- `main`: código aprovado para produção.
+- GitHub Actions: verificação de build.
+- Cloudflare Pages: publicação via Wrangler.
+
+Após configurar a Site Key pública no ambiente de build:
+
+```bash
+npm ci
+npm run build
+npx wrangler pages deploy dist --project-name prime-performance --branch develop
+```
+
+Publicação em main somente após aprovação, configuração de produção e revisão dos secrets.
+
+## Status e próximos passos
+
+| Item | Situação |
+|---|---|
+| Site institucional e identidade visual | Implementados |
+| Portfólio e formulário | Implementados |
+| Deploy Cloudflare Pages | Realizado |
+| Domínio primeperformancedigital.com.br | Ativação DNS e vinculação pendentes de confirmação |
+| HTTPS no domínio oficial e entrega de e-mail | Validação final pendente |
+| SEO, testes automatizados e política de privacidade completa | Evolução planejada |
+
+## Contato
+
+- Institucional: [contato@primeperformancedigital.com.br](mailto:contato@primeperformancedigital.com.br)
+- Comercial: [comercial@primeperformancedigital.com.br](mailto:comercial@primeperformancedigital.com.br)
+
+## English Overview
+
+Prime Performance is a B2B consulting initiative built around management, strategy, marketing and customer experiences. Data analytics and artificial intelligence support business decisions across these four pillars.
+
+This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements.
+
+The website has been deployed to its Pages address. Custom-domain activation and final production email validation remain to be confirmed.
+
+## Direitos e propriedade intelectual
+
+Repositório privado. Nenhuma licença de código aberto é concedida. A identidade visual e os conteúdos da Prime Performance não são disponibilizados para reutilização por este README. Dependências de terceiros permanecem sujeitas às respectivas licenças.
