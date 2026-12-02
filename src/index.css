@@ -11,3 +11,8 @@
 .brand{clip-path:inset(0 0 25% 0);margin-bottom:-25%}
 .brand-frame::after{content:"GESTÃO | ESTRATÉGIA | MARKETING | EXPERIÊNCIAS";font-size:8px;font-weight:600;letter-spacing:.035em;line-height:1.5;color:#e4eaf1;white-space:nowrap;text-align:center}
 @media(max-width:640px){.brand-frame::after{font-size:7px}}
+
+/* Featured portfolio product */
+.featured-project{margin:24px 0 16px;border-color:#3874a0;background:linear-gradient(120deg,#102b43,#080e17)}
+.featured-project .secondary{color:#65c5ff;text-decoration:underline;text-underline-offset:4px}
+.featured-project .cta svg{color:inherit;width:18px;height:18px}
