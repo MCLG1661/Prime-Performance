@@ -5,3 +5,9 @@
 .brand-frame{width:230px;height:auto;overflow:visible;display:flex;align-items:center;justify-content:center}
 .brand{width:100%;height:auto;max-width:100%;object-fit:contain}
 @media(max-width:640px){.brand-frame{width:180px;height:auto}}
+
+/* Readable institutional signature; retain original symbol and wordmark. */
+.brand-frame{position:relative;flex-direction:column;justify-content:flex-start;padding-bottom:12px}
+.brand{clip-path:inset(0 0 25% 0);margin-bottom:-25%}
+.brand-frame::after{content:"GESTÃO | ESTRATÉGIA | MARKETING | EXPERIÊNCIAS";font-size:8px;font-weight:600;letter-spacing:.035em;line-height:1.5;color:#e4eaf1;white-space:nowrap;text-align:center}
+@media(max-width:640px){.brand-frame::after{font-size:7px}}
