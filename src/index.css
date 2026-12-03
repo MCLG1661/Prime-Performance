@@ -16,3 +16,8 @@
 .featured-project{margin:24px 0 16px;border-color:#3874a0;background:linear-gradient(120deg,#102b43,#080e17)}
 .featured-project .secondary{color:#65c5ff;text-decoration:underline;text-underline-offset:4px}
 .featured-project .cta svg{color:inherit;width:18px;height:18px}
+
+/* Optional analytics consent */
+.cookie-settings{display:inline-block;margin-left:16px;text-decoration:underline;color:#65c5ff;cursor:pointer;background:none;border:0;font:inherit}
+.cookie-banner{position:fixed;z-index:100;bottom:16px;right:16px;left:auto;width:min(480px,calc(100% - 32px));padding:20px;background:#101f30;border:1px solid #47617a;border-radius:12px;box-shadow:0 8px 30px #0008;color:#fff;font-size:.9rem;max-height:80vh;overflow:auto}
+.cookie-banner p{margin:8px 0 16px}.cookie-actions{display:flex;flex-wrap:wrap;gap:10px}.cookie-actions button{flex:1;min-width:140px;padding:10px;border:1px solid #65c5ff;border-radius:7px;background:#153550;color:white;cursor:pointer;font:inherit}.cookie-actions button:focus-visible,.cookie-settings:focus-visible{outline:2px solid #65c5ff;outline-offset:3px}
