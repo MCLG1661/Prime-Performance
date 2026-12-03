@@ -43,7 +43,7 @@ Consultoria orientada a empresas de serviços B2B, integrando visão de negócio
 
 ## Portfólio e funcionalidades
 
-O site apresenta experiências profissionais em gestão de projetos, marketing e CRM, além das iniciativas CareerCompass AI, Marketing Intelligence AI e CommunityLab. Essas referências demonstram competências do responsável pela consultoria, sem atribuir contratos ou resultados de clientes à Prime Performance.
+O site apresenta experiências profissionais em gestão de projetos, marketing e CRM, além das iniciativas CareerCompass AI, CareerCompass Job Fit Advisor, Marketing Intelligence AI e CommunityLab. Essas referências demonstram competências do responsável pela consultoria, sem atribuir contratos ou resultados de clientes à Prime Performance.
 
 ### Projeto em destaque — CareerCompass AI
 
@@ -51,7 +51,12 @@ Plataforma de inteligência de carreira com análise de perfil, aderência a opo
 
 - [Acessar plataforma](https://careercompass-intelligence.streamlit.app)
 - [Repositório CareerCompass AI](https://github.com/MCLG1661/CareerCompass-AI)
-- [CareerCompass Job Fit Advisor — Agensi](https://www.agensi.io/skills/careercompass-job-fit-advisor): agente derivado para priorização de candidaturas.
+### CareerCompass Job Fit Advisor
+
+Agent Skill derivado do CareerCompass AI que compara um currículo com até três vagas, considerando experiência documentada, objetivos de carreira e restrições individuais para priorizar candidaturas. Funciona com texto, sem API ou banco de dados próprio. Testes independentes em agentes ainda precisam ser documentados.
+
+- [Acessar na Agensi](https://www.agensi.io/skills/careercompass-job-fit-advisor)
+- [Repositório CareerCompass Job Fit Advisor](https://github.com/MCLG1661/CareerCompass-Job-Fit-Advisor)
 
 ### Funcionalidades do website
 
@@ -182,7 +187,7 @@ Publicação em main somente após aprovação, configuração de produção e r
 
 Prime Performance is a B2B consulting initiative built around management, strategy, marketing and customer experiences. Data analytics and artificial intelligence support business decisions across these four pillars.
 
-This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements. Its featured project, CareerCompass AI, is a career intelligence platform with profile assessment, opportunity matching, ATS analysis and career planning.
+This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements. Its featured project, CareerCompass AI, is a career intelligence platform with profile assessment, opportunity matching, ATS analysis and career planning. CareerCompass Job Fit Advisor is a separate derived Agent Skill for prioritizing applications by comparing one résumé with up to three job postings.
 
 The official website is available at [primeperformancedigital.com.br](https://primeperformancedigital.com.br). Custom-domain activation has been confirmed; final HTTPS and production email validation remain pending.
 
