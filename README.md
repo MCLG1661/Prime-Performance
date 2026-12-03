@@ -144,6 +144,15 @@ O servidor Vite isolado não executa a Pages Function. O envio de diagnóstico r
 
 Nunca incluir credenciais reais no Git, em variáveis VITE_ ou no bundle frontend. Configurar Preview e Production separadamente. O endpoint permanece indisponível se a habilitação ou as configurações obrigatórias estiverem ausentes.
 
+## Internacionalização / Internationalization
+
+- Português (padrão): https://primeperformancedigital.com.br/
+- English: https://primeperformancedigital.com.br/en/
+- Seletor PT/EN, traduções mantidas no código React, entradas HTML independentes, canonical, hreflang e sitemap bilíngue.
+- O formulário mantém os valores internos em português para compatibilidade com a API.
+- GA4 é carregado após consentimento; eventos comerciais incluem `site_language`. A dimensão personalizada precisa ser registrada no GA4 para relatórios específicos.
+- A troca de idioma recarrega a página; dados não enviados do formulário não são preservados.
+
 ## Segurança e privacidade
 
 O endpoint aceita POST, limita o tamanho dos dados, valida campos e área de interesse, verifica token, hostname e action do Turnstile no servidor e utiliza SMTP com TLS. O código não implementa banco de dados para os diagnósticos; os dados são encaminhados por e-mail. A aceitação pelo SMTP não equivale à confirmação de entrega na caixa postal.
@@ -175,7 +184,9 @@ Publicação em main somente após aprovação, configuração de produção e r
 | Portfólio e formulário | Implementados |
 | Deploy Cloudflare Pages | Realizado |
 | Domínio primeperformancedigital.com.br | Ativo no Cloudflare Pages |
-| HTTPS no domínio oficial e entrega de e-mail | Validação final pendente |
+| HTTPS no domínio oficial e entrega de e-mail | Validados na versão PT em produção |
+| GA4 e eventos comerciais | Validados na versão PT em produção |
+| Internacionalização PT/EN | Implementada; homologação pendente |
 | SEO, testes automatizados e política de privacidade completa | Evolução planejada |
 
 ## Contato
@@ -189,7 +200,7 @@ Prime Performance is a B2B consulting initiative built around management, strate
 
 This repository contains the corporate website, a responsive React and TypeScript application deployed on Cloudflare Pages. Its diagnostic request workflow uses Cloudflare Pages Functions, server-side Turnstile verification and Zoho SMTP over TLS. The portfolio distinguishes professional experience and technology initiatives from consulting client engagements. Its featured project, CareerCompass AI, is a career intelligence platform with profile assessment, opportunity matching, ATS analysis and career planning. CareerCompass Job Fit Advisor is a separate derived Agent Skill for prioritizing applications by comparing one résumé with up to three job postings.
 
-The official website is available at [primeperformancedigital.com.br](https://primeperformancedigital.com.br). Custom-domain activation has been confirmed; final HTTPS and production email validation remain pending.
+The official website is available at [primeperformancedigital.com.br](https://primeperformancedigital.com.br). Custom-domain activation has been confirmed; HTTPS, production email delivery and GA4 lead events were validated in the Portuguese production version. English deployment and end-to-end validation remain pending.
 
 ## Autor / Author
 
