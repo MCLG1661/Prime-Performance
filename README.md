@@ -47,7 +47,7 @@ O site apresenta experiências profissionais em gestão de projetos, marketing e
 
 ### Projeto em destaque — CareerCompass AI
 
-Plataforma de inteligência de carreira com análise de perfil, aderência a oportunidades, inteligência ATS, planejamento de carreira e preparação para entrevistas. Utiliza Python, Streamlit e Supabase, com arquitetura comercial e integração de billing via Mercado Pago.
+Plataforma de inteligência de carreira com análise de perfil, aderência a oportunidades, inteligência ATS, planejamento de carreira e preparação para entrevistas. Utiliza Python, Streamlit e Supabase, com arquitetura comercial e integração de billing via Asaas.
 
 - [Acessar plataforma](https://careercompass-intelligence.streamlit.app)
 - [Repositório CareerCompass AI](https://github.com/MCLG1661/CareerCompass-AI)
