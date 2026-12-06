@@ -213,3 +213,10 @@ The official website is available at [primeperformancedigital.com.br](https://pr
 ## Direitos e propriedade intelectual
 
 Repositório privado. Nenhuma licença de código aberto é concedida. A identidade visual e os conteúdos da Prime Performance não são disponibilizados para reutilização por este README. Dependências de terceiros permanecem sujeitas às respectivas licenças.
+
+## Vídeo institucional / Institutional video
+
+- PT: `/videos/prime-performance-pt.mp4`; EN: `/videos/prime-performance-en.mp4`.
+- Player HTML5 responsivo, reprodução manual e `preload="none"`.
+- GA4: `video_start`, `video_progress` (25/50/75) e `video_complete`, sujeitos ao consentimento e ao domínio de produção. Validação de coleta em produção pendente.
+- Local and Cloudflare Preview playback approved by the owner; production deployment completed, live playback verification pending.
