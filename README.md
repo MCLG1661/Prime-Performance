@@ -8,14 +8,14 @@
 
 Inteligência estratégica para empresas que querem ir além.
 
-[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite)](https://vite.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss)](https://tailwindcss.com/)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-F38020?logo=cloudflare)](https://pages.cloudflare.com/)
+[![React](docs/badges/badge-aee4eb39885f43420d15.svg)](https://react.dev/)
+[![TypeScript](docs/badges/badge-d4f0e5921021f94d41c7.svg)](https://www.typescriptlang.org/)
+[![Vite](docs/badges/badge-fc961d6e2d46a0ee3948.svg)](https://vite.dev/)
+[![Tailwind CSS](docs/badges/badge-2d6b2750a1afd79fa326.svg)](https://tailwindcss.com/)
+[![Cloudflare Pages](docs/badges/badge-0f89aa5ff8dd86e9fcdb.svg)](https://pages.cloudflare.com/)
 [![Website build](https://github.com/MCLG1661/Prime-Performance/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/MCLG1661/Prime-Performance/actions/workflows/build.yml)
-![Status](https://img.shields.io/badge/status-deployed-success)
-![Repository](https://img.shields.io/badge/repository-private-lightgrey)
+![Status](docs/badges/badge-c9c1225e9ee8ae1f41b4.svg)
+![Repository](docs/badges/badge-01f0aa208422c48ae418.svg)
 
 [Website oficial — Prime Performance](https://primeperformancedigital.com.br)
 
