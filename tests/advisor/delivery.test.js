@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {afterDelivery} from '../../advisor/delivery.js';
+const data={desafio:'Poucas vendas',area:'Marketing'};
+const env={ADVISOR_ENABLED:'true',AI:{run:()=>{throw Error('must not run')}}};
+test('disabled retains exact legacy response',async()=>assert.deepEqual(await afterDelivery(data,'en',true,{}),{ok:true}));
+test('no explicit consent retains legacy response',async()=>assert.deepEqual(await afterDelivery(data,'en',undefined,env,{advisor:()=>assert.fail()}),{ok:true}));
+test('invalid language does not reject delivered lead',async()=>assert.deepEqual(await afterDelivery(data,'fr',true,env),{ok:true,advisor:{status:'unavailable'}}));
+test('no production quota gate prevents inference',async()=>assert.deepEqual(await afterDelivery(data,'en',true,env),{ok:true,advisor:{status:'unavailable'}}));
+test('advisor exception preserves lead success',async()=>assert.deepEqual(await afterDelivery(data,'en',true,env,{advisor:()=>{throw Error('failure')}}),{ok:true,advisor:{status:'unavailable'}}));
+test('maps challenge and language after delivery',async()=>{const result=await afterDelivery(data,'en',true,env,{advisor:async input=>{assert.equal(input.challenge,data.desafio);assert.equal(input.language,'en');return {status:'generated',diagnosis:{summary:'Synthetic'}};}});assert.equal(result.ok,true);assert.equal(result.advisor.status,'generated');});
+test('legacy language default',async()=>{await afterDelivery(data,undefined,true,env,{advisor:async input=>{assert.equal(input.language,'pt-BR');return {status:'unavailable'};}});});
