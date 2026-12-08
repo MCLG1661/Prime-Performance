@@ -1,0 +1,4 @@
+# Provider selection (PBA-003)
+Provisional selection: Cloudflare Workers AI, @cf/meta/llama-3.3-70b-instruct-fp8-fast; comparison candidate Llama 3.1 8B Instruct. Groq is a future alternative, not automatic failover. Budget: zero incremental cost; no paid upgrade without explicit approval.
+Documented free allowance previously assessed at 10,000 Neurons/day; verify current account plan, model availability, actual usage, commercial license/attribution, privacy and quotas before activation. No inference or quality benchmark performed yet. Estimated 46 diagnoses/day at 2,000 input and 800 output tokens is theoretical, not an SLA.
+References: https://developers.cloudflare.com/workers-ai/platform/pricing/ ; https://developers.cloudflare.com/workers-ai/features/json-mode/ ; https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/
