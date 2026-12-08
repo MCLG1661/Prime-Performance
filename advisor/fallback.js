@@ -1,0 +1,1 @@
+export function fallback(language) {return language==='en'?'Your request was sent. Our team can explore your business challenge with you.':'Sua solicitação foi enviada. Nossa equipe poderá explorar seu desafio empresarial com você.';}
