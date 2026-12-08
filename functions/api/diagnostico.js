@@ -1,4 +1,5 @@
 import { connect } from 'cloudflare:sockets';
+import { afterDelivery } from '../../advisor/delivery.js';
 
 export async function onRequest({request, env}) {
   const res = { status: status => ({ json: body => Response.json(body, {status, headers: {'Cache-Control':'no-store', ...(status===405?{'Allow':'POST'}:{})}}) }) };
@@ -25,7 +26,7 @@ export async function onRequest({request, env}) {
     const result = await verification.json();
     if (!verification.ok || !result.success || result.hostname !== hostname || result.action !== 'diagnostico') return res.status(400).json({ error: 'Verificação de segurança inválida. Tente novamente.' });
     await sendSMTP(SMTP_HOST, SMTP_USER, SMTP_PASSWORD, data);
-    return res.status(200).json({ ok: true });
+    return res.status(200).json(await afterDelivery(data, b.language, b.advisorConsent, env));
   } catch {
     return res.status(502).json({ error: 'Não foi possível enviar a solicitação. Tente novamente mais tarde.' });
   }
