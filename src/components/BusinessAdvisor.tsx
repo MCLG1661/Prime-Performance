@@ -12,7 +12,7 @@ export function readAdvisor(value:unknown,lang:Lang):AdvisorResult {
  if(r.status!=='generated'||!d||d.schemaVersion!=='1.0'||d.language!==(lang==='en'?'en':'pt-BR')||!str(d.summary,1200)||!Array.isArray(d.pillars)||d.pillars.length>4||!d.pillars.every(p=>Object.hasOwn(pillars,p))||!Array.isArray(d.opportunities)||d.opportunities.length>3||!d.opportunities.every(o=>o&&str(o.title,200)&&str(o.hypothesis,600)&&str(o.recommendation,700))||!strings(d.nextSteps,440)||!strings(d.missingInformation,360))return {status:'unavailable'};
  return {status:'generated',diagnosis:d as Diagnosis};
 }
-export default function BusinessAdvisor({result,lang}:{result:AdvisorResult;lang:Lang}){
+export default function BusinessAdvisor({result,lang,onCta}:{result:AdvisorResult;lang:Lang;onCta:()=>void}){
  const en=lang==='en';const t=(pt:string,english:string)=>en?english:pt;
  const d=result.status==='generated'?result.diagnosis:null;
  return <section aria-label="Prime AI Business Advisor" aria-live="polite" style={{border:'1px solid #47617a',borderRadius:12,padding:20,maxWidth:560,margin:'24px auto',textAlign:'left',overflowWrap:'anywhere'}}>
@@ -23,6 +23,6 @@ export default function BusinessAdvisor({result,lang}:{result:AdvisorResult;lang
  {d.nextSteps.length>0&&<><h4>{t('Próximos passos','Next steps')}</h4><ul>{d.nextSteps.map((s,i)=><li key={i}>{s}</li>)}</ul></>}
  {d.missingInformation.length>0&&<><h4>{t('Informações a esclarecer','Information to clarify')}</h4><ul>{d.missingInformation.map((s,i)=><li key={i}>{s}</li>)}</ul></>}
  <p><small>{t('Análise preliminar gerada por IA, sujeita à validação especializada.','Preliminary AI-generated assessment, subject to expert validation.')}</small></p></>:<p>{t('Sua solicitação foi enviada. O diagnóstico por IA não está disponível neste momento. Nossa equipe poderá explorar seu desafio.','Your request was sent. The AI assessment is currently unavailable. Our team can explore your business challenge.')}</p>}
- <a className="cta" href="mailto:comercial@primeperformancedigital.com.br">{t('Solicitar reunião exploratória','Request an exploratory meeting')}</a>
+ <a className="cta" href="mailto:comercial@primeperformancedigital.com.br" onClick={onCta}>{t('Solicitar reunião exploratória','Request an exploratory meeting')}</a>
  </section>;
 }
