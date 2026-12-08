@@ -1,0 +1,5 @@
+# Prime AI Business Advisor — MVP requirements (PBA-002)
+Status: specification, not implementation. 2026-12-08.
+Reuse the existing bilingual diagnostic form, Turnstile and SMTP. After confirmed SMTP delivery, optionally generate a preliminary diagnosis from challenge, area and language only, after privacy screening. Never require AI for lead delivery. Return up to three opportunities, next steps and missing information. Distinguish hypotheses from facts; no invented metrics, guarantees or links. Static localized CTA and disclaimer. No CRM, database, chatbot, authentication or paid services.
+Contract: schemaVersion "1.0"; language pt-BR/en; summary; pillars (management, strategy, marketing, experiences); opportunities [{title,hypothesis,recommendation}]; nextSteps; missingInformation. Validate types, lengths, enums and cardinality server-side. Treat output as plain text.
+Acceptance: both languages, all four pillars and multiple pillars, insufficient input, injection, invalid Turnstile, rate limit, timeout, malformed output, disabled AI, SMTP failure, analytics consent, no PII in analytics, website/prerender regression. Tests not yet executed.
