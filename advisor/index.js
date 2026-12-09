@@ -2,7 +2,7 @@ import {screenInput,screenOutput} from './privacy.js';
 import {messagesFor} from './prompt.js';
 import {runProvider} from './provider.js';
 import {parseDiagnosis} from './schema.js';
-export async function advise(data,env,{reserve,timeoutMs=12000}={}) {
+export async function advise(data,env,{reserve,timeoutMs=30000}={}) {
  if(env?.ADVISOR_ENABLED!=='true') return {status:'disabled'};
  const input=screenInput(data);
  if(!input || !env.AI || typeof reserve!=='function') {console.warn('advisor:',!input?'input_screened':!env.AI?'missing_ai_binding':'missing_reservation');return {status:'unavailable'};}
