@@ -1,0 +1,2 @@
+import {advise} from '../../advisor/index.js';
+export default {async fetch(request,env){if(new URL(request.url).pathname!=='/smoke')return new Response(null,{status:404});const results=[];for(const language of ['en','pt-BR']){const result=await advise({language,area:'Estratégia',challenge:language==='en'?'Improve strategic planning for a B2B services company.':'Melhorar o planejamento estratégico de uma empresa de serviços B2B.'},{AI:env.AI,ADVISOR_ENABLED:'true'},{reserve:async()=>true,timeoutMs:12000});results.push({language,...result});}return Response.json(results);}};
