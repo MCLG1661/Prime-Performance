@@ -18,3 +18,11 @@ jobs:
       - run: npm install
       - run: npm run build
       - run: test -s dist/images/logo-prime-performance.webp && test -s dist/favicon.ico
+      - run: |
+          grep -F 'Prime Knowledge Intelligence' dist/index.html
+          grep -F 'Solicite uma demonstração' dist/index.html
+          grep -F 'Prime Knowledge Intelligence' dist/en/index.html
+          grep -F 'Request a demonstration' dist/en/index.html
+        if: github.head_ref == 'feature/pki-portfolio'
+      - run: VITE_ADVISOR_UI_ENABLED=true npm run build
+        if: github.head_ref == 'feature/pki-portfolio'
