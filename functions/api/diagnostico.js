@@ -26,8 +26,8 @@ export async function onRequest({request, env}) {
     const verification = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body: new URLSearchParams({ secret, response: b.token }), signal: AbortSignal.timeout(8000) });
     const result = await verification.json();
     if (!verification.ok || !result.success || result.hostname !== hostname || result.action !== 'diagnostico') return res.status(400).json({ error: 'Verificação de segurança inválida. Tente novamente.' });
-    await sendSMTP(SMTP_HOST, SMTP_USER, SMTP_PASSWORD, data);
-    return res.status(200).json(await afterDelivery(data, b.language, b.advisorConsent, env, {reserve:quotaReservation(env)}));
+    await sendSMTP(SMTP_HOST, SMTP_USER, SMTP_PASSWORD, b.meetingRequested===true?{...data,solicitacao:'Reunião exploratória'}:data);
+    return res.status(200).json(await afterDelivery(data, b.language, b.meetingRequested===true?false:b.advisorConsent, env, {reserve:quotaReservation(env)}));
   } catch {
     return res.status(502).json({ error: 'Não foi possível enviar a solicitação. Tente novamente mais tarde.' });
   }
