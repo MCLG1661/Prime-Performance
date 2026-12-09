@@ -23,6 +23,6 @@ export default function BusinessAdvisor({result,lang,onCta}:{result:AdvisorResul
  {d.nextSteps.length>0&&<><h4>{t('Próximos passos','Next steps')}</h4><ul>{d.nextSteps.map((s,i)=><li key={i}>{s}</li>)}</ul></>}
  {d.missingInformation.length>0&&<><h4>{t('Informações a esclarecer','Information to clarify')}</h4><ul>{d.missingInformation.map((s,i)=><li key={i}>{s}</li>)}</ul></>}
  <p><small>{t('Análise preliminar gerada por IA, sujeita à validação especializada.','Preliminary AI-generated assessment, subject to expert validation.')}</small></p></>:<p>{t('Sua solicitação foi enviada. O diagnóstico por IA não está disponível neste momento. Nossa equipe poderá explorar seu desafio.','Your request was sent. The AI assessment is currently unavailable. Our team can explore your business challenge.')}</p>}
- <a className="cta" href="mailto:comercial@primeperformancedigital.com.br" onClick={onCta}>{t('Solicitar reunião exploratória','Request an exploratory meeting')}</a>
+ <button type="button" className="cta" onClick={onCta}>{t('Solicitar reunião exploratória','Request an exploratory meeting')}</button>
  </section>;
 }
