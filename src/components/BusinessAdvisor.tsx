@@ -16,7 +16,7 @@ export default function BusinessAdvisor({result,lang,onCta}:{result:AdvisorResul
  const en=lang==='en';const t=(pt:string,english:string)=>en?english:pt;
  const d=result.status==='generated'?result.diagnosis:null;
  return <section aria-label="Prime AI Business Advisor" aria-live="polite" style={{border:'1px solid #47617a',borderRadius:12,padding:20,maxWidth:560,margin:'24px auto',textAlign:'left',overflowWrap:'anywhere'}}>
- <p className="eyebrow">Prime AI Business Advisor</p><p><small>Built with Llama</small></p>
+ <p className="eyebrow">Prime AI Business Advisor</p><p><small>Powered by GLM-4.7-Flash</small></p>
  {d?<><h3>{t('Seu diagnóstico preliminar','Your preliminary assessment')}</h3><p>{d.summary}</p>
  {d.pillars.length>0&&<p>{d.pillars.map(p=>pillars[p][en?1:0]).join(' · ')}</p>}
  {d.opportunities.length>0&&<><h4>{t('Oportunidades','Opportunities')}</h4>{d.opportunities.map((o,i)=><article key={i}><h5>{o.title}</h5><p><strong>{t('Hipótese: ','Hypothesis: ')}</strong>{o.hypothesis}</p><p><strong>{t('Recomendação: ','Recommendation: ')}</strong>{o.recommendation}</p></article>)}</>}

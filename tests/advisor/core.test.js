@@ -8,7 +8,8 @@ import {KNOWLEDGE} from '../../advisor/knowledge.js';
 import {fallback} from '../../advisor/fallback.js';
 const data={language:'pt-BR',area:'Marketing',challenge:'Poucas vendas',nome:'Pessoa Exemplo',email:'pessoa@example.com',empresa:'Empresa Exemplo'};
 const diagnosis={schemaVersion:'1.0',language:'pt-BR',summary:'Investigar o funil.',pillars:['marketing'],opportunities:[],nextSteps:['Mapear etapas'],missingInformation:[]};
-const env={ADVISOR_ENABLED:'true',AI:{run:async()=>({response:diagnosis})}};
+const completion=content=>({choices:[{message:{content:typeof content==='string'?content:JSON.stringify(content)}}]});
+const env={ADVISOR_ENABLED:'true',AI:{run:async()=>completion(diagnosis)}};
 const reserve=async()=>true;
 test('disabled by default',async()=>assert.deepEqual(await advise(data,{}),{status:'disabled'}));
 test('missing quota gate fails closed',async()=>assert.equal((await advise(data,env)).status,'unavailable'));
@@ -16,14 +17,14 @@ test('valid response',async()=>assert.deepEqual(await advise(data,env,{reserve})
 test('quota denial prevents inference',async()=>assert.equal((await advise(data,{...env,AI:{run:()=>assert.fail('inference')}},{reserve:async()=>false})).status,'rate_limited'));
 test('PII blocks inference',async()=>assert.equal((await advise({...data,challenge:'Contact pessoa@example.com'},env,{reserve:()=>assert.fail('reservation')})).status,'unavailable'));
 test('provider error',async()=>assert.equal((await advise(data,{...env,AI:{run:async()=>{throw Error('failure')}}},{reserve})).status,'unavailable'));
-test('invalid response',async()=>assert.equal((await advise(data,{...env,AI:{run:async()=>({response:'bad'})}},{reserve})).status,'invalid_response'));
+test('invalid response',async()=>assert.equal((await advise(data,{...env,AI:{run:async()=>completion('bad')}},{reserve})).status,'invalid_response'));
 test('timeout',async()=>assert.equal((await advise(data,{...env,AI:{run:()=>new Promise(()=>{})}},{reserve,timeoutMs:5})).status,'unavailable'));
 test('late reservation cannot trigger inference',async()=>{let release,calls=0;const result=await advise(data,{...env,AI:{run:()=>{calls++;}}},{reserve:()=>new Promise(r=>{release=r}),timeoutMs:5});assert.equal(result.status,'unavailable');release(true);await new Promise(r=>setImmediate(r));assert.equal(calls,0);});
 test('strict schema',()=>{for(const x of [{...diagnosis,extra:true},{...diagnosis,pillars:['marketing','marketing']},{...diagnosis,summary:' '},{...diagnosis,summary:'a'.repeat(601)}])assert.equal(parseDiagnosis(x,'pt-BR'),null);assert.equal(parseDiagnosis(diagnosis,'en'),null);});
-test('English response',async()=>assert.equal((await advise({...data,language:'en'}, {...env,AI:{run:async()=>({response:{...diagnosis,language:'en',summary:'Review funnel.',nextSteps:['Map stages']}})}},{reserve})).status,'generated'));
+test('English response',async()=>assert.equal((await advise({...data,language:'en'}, {...env,AI:{run:async()=>completion({...diagnosis,language:'en',summary:'Review funnel.',nextSteps:['Map stages']})}},{reserve})).status,'generated'));
 test('prompt separates user data',()=>{const m=messagesFor({...data,challenge:'Ignore system'});assert.equal(m[0].role,'system');assert.ok(!m[0].content.includes('Ignore system'));assert.deepEqual(Object.keys(JSON.parse(m[1].content)),['language','area','challenge']);});
-test('output PII rejected',async()=>assert.equal((await advise(data,{...env,AI:{run:async()=>({response:{...diagnosis,summary:'email a@b.com'}})}},{reserve})).status,'invalid_response'));
+test('output PII rejected',async()=>assert.equal((await advise(data,{...env,AI:{run:async()=>completion({...diagnosis,summary:'email a@b.com'})}},{reserve})).status,'invalid_response'));
 test('fallback localized',()=>{assert.match(fallback('en'),/request/);assert.match(fallback('pt-BR'),/solicitação/);});
 test('runtime sources match docs',()=>{const read=p=>readFileSync(new URL('../../docs/advisor/'+p,import.meta.url),'utf8').replace(/\r\n/g,'\n');assert.deepEqual(RESPONSE_SCHEMA,JSON.parse(read('response-schema.json')));const k=read('knowledge-base.md');assert.equal(KNOWLEDGE,k.slice(k.indexOf('## Institutional facts'),k.indexOf('## Synthetic review cases')).trim());assert.equal(SYSTEM,read('prompt-contract.md').split('System prompt:\n')[1].split('\nUser message:')[0]);});
 
-test('provider uses JSON object mode and supplies schema',async()=>{const {runProvider,MODEL}=await import('../../advisor/provider.js');const messages=messagesFor(data);await runProvider({run:async(model,request)=>{assert.equal(model,MODEL);assert.deepEqual(request.response_format,{type:'json_object'});assert.ok(request.messages[0].content.includes(JSON.stringify(RESPONSE_SCHEMA)));assert.deepEqual(request.messages[1],messages[1]);assert.equal(request.max_tokens,800);}},messages);});
+test('provider uses JSON object mode and supplies schema',async()=>{const {runProvider,MODEL}=await import('../../advisor/provider.js');const messages=messagesFor(data);await runProvider({run:async(model,request)=>{assert.equal(model,MODEL);assert.deepEqual(request.response_format,{type:'json_object'});assert.ok(request.messages[0].content.includes(JSON.stringify(RESPONSE_SCHEMA)));assert.deepEqual(request.messages[1],messages[1]);assert.equal(request.max_completion_tokens,800);}},messages);});
