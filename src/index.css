@@ -156,3 +156,12 @@ article.motion-ready{transition:opacity .7s ease,translate .7s ease,transform .2
 .brand-frame::after{font-size:8px;max-width:100%;white-space:normal;text-wrap:balance}
 .ribbon-group{min-width:calc(100vw - 72px);justify-content:space-around}
 @media(max-width:640px){.brand-frame{width:180px}.brand-frame::after{font-size:6.5px}}
+
+/* Approved visual: larger complete brand, with a shorter repeating shine cycle. */
+.brand-frame{flex-shrink:0;min-width:230px}
+.brand-frame::after{width:100%;padding-inline:3px;overflow-wrap:normal;line-height:1.4}
+.brand-frame::before{inset:4% 0 15%;width:auto;transform:none;border-radius:5px;background:linear-gradient(115deg,transparent 40%,#d9f2ff77 50%,transparent 60%);background-size:250% 100%;background-repeat:no-repeat;background-position:100% 0;opacity:0;animation:pp-brand-shine 3.2s ease-in-out infinite}
+@keyframes pp-brand-shine{0%,12%{background-position:100% 0;opacity:0}22%{opacity:1}52%{background-position:0 0;opacity:0}100%{background-position:0 0;opacity:0}}
+body:has(.capability-ribbon.is-paused) .brand-frame::before{animation-play-state:paused;opacity:0}
+@media(max-width:640px){.brand-frame{min-width:180px}}
+@media(prefers-reduced-motion:reduce){.brand-frame::before{opacity:0;animation:none!important}}
