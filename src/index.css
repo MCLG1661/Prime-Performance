@@ -150,3 +150,9 @@ article.motion-ready{transition:opacity .7s ease,translate .7s ease,transform .2
 .brand-frame::before{animation-iteration-count:2}
 .hero-picture::before{animation-duration:9s;animation-iteration-count:1;animation-fill-mode:both}
 @media(max-width:640px){.project-metrics{grid-template-columns:1fr 1fr}.project-metric:first-child{grid-column:1/-1}}
+
+/* Preview QA: keep complete brand signature and avoid gaps in the moving band. */
+.brand-frame{width:230px;overflow:visible}
+.brand-frame::after{font-size:8px;max-width:100%;white-space:normal;text-wrap:balance}
+.ribbon-group{min-width:calc(100vw - 72px);justify-content:space-around}
+@media(max-width:640px){.brand-frame{width:180px}.brand-frame::after{font-size:6.5px}}
